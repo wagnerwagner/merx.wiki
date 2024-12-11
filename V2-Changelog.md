@@ -24,3 +24,4 @@
 - Remove formatPrice helper method. Use Merx::formatCurrency() instead.
 - Product prices must have a currency.
 - There is no more success page. Payments are handled by API (e.g. `https://example.com/api/shop/success`) `Merx::successUrl`
+- `OrderPageAbstract` renamed to `Wagnerwagner\Merx\OrderPage`
