@@ -4,8 +4,46 @@
 
 ## Features
 
-### Core
-- Multi currency 
+### Multi-currency (Pricing rules)
+```php
+// site/config.php
+return [
+	'ww.merx.pricingRules' => [
+		'de' => [
+			'name' => 'de (EUR)',
+			'currency' => 'EUR',
+			'rule' => fn (?App $kirby): bool => $kirby->languageCode() === 'de',
+			'taxIncluded' => true,
+		],
+		'en' => [
+			'name' => 'en (USD)',
+			'currency' => 'USD',
+			'rule' => fn (?App $kirby): bool => $kirby->languageCode() === 'en',
+			'taxIncluded' => false,
+		],
+	],
+];
+```
+
+### Improved tax handling (Tax rules)
+
+```php
+// site/config.php
+return [
+	'ww.merx.taxRules' => [
+		'default' => [
+			'name' => fn (): string => t('taxRule.default'),
+			'rule' => fn (?App $kirby): float => $kirby->languageCode() === 'de' ? 19 : 20,
+		],
+		'reduced' => [
+			'name' => fn (): string => t('taxRule.reduced'),
+			'rule' => fn (?App $kirby): float => $kirby->languageCode() === 'de' ? 7 : 5.5,
+		],
+	],
+];
+```
+
+### Core 
 - More Classes
   - ListItem
   - ListItems
